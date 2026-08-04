@@ -3,2210 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operation Forgiveness.exe 💖</title>
-    <meta name="description" content="A heartfelt apology from a CSE B.Tech student to his best friend Tanuu. Operation Forgiveness.exe — debugging friendship errors since 2026.">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        /* ═══════════════════════════════════════════════════
-           CSS RESET & VARIABLES
-           ═══════════════════════════════════════════════════ */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --pink-100: #fff0f6;
-            --pink-200: #fcc2d7;
-            --pink-300: #faa2c1;
-            --pink-400: #f06595;
-            --pink-500: #e64980;
-            --pink-600: #d6336c;
-            --lavender-100: #f3f0ff;
-            --lavender-200: #e5dbff;
-            --lavender-300: #d0bfff;
-            --lavender-400: #b197fc;
-            --lavender-500: #9775fa;
-            --blue-100: #e7f5ff;
-            --blue-200: #d0ebff;
-            --blue-300: #a5d8ff;
-            --blue-400: #74c0fc;
-            --white: #ffffff;
-            --glass-bg: rgba(255, 255, 255, 0.15);
-            --glass-border: rgba(255, 255, 255, 0.25);
-            --glass-shadow: rgba(31, 38, 135, 0.15);
-            --text-dark: #2d1b4e;
-            --text-medium: #5c3d8f;
-            --text-light: #8b6bb5;
-            --font-main: 'Outfit', sans-serif;
-            --font-code: 'Fira Code', monospace;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-main);
-            background: linear-gradient(135deg, #ffeef8 0%, #f3e8ff 25%, #e8f4ff 50%, #fff0f6 75%, #ede9fe 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            color: var(--text-dark);
-            overflow-x: hidden;
-            min-height: 100vh;
-            position: relative;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           LOADING SCREEN
-           ═══════════════════════════════════════════════════ */
-        #loading-screen {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, #ffeef8, #f3e8ff, #e8f4ff);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 10000;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-
-        #loading-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loading-emoji {
-            font-size: 4rem;
-            animation: loadBounce 1s ease-in-out infinite;
-            margin-bottom: 1.5rem;
-        }
-
-        @keyframes loadBounce {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-20px) scale(1.1); }
-        }
-
-        .loading-text {
-            font-family: var(--font-code);
-            font-size: 1.3rem;
-            color: var(--text-medium);
-            letter-spacing: 1px;
-        }
-
-        .loading-bar-container {
-            width: 280px;
-            height: 8px;
-            background: rgba(209, 173, 255, 0.3);
-            border-radius: 10px;
-            margin-top: 1.5rem;
-            overflow: hidden;
-        }
-
-        .loading-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--pink-400), var(--lavender-500), var(--blue-400));
-            border-radius: 10px;
-            animation: loadProgress 2.5s ease-in-out forwards;
-        }
-
-        @keyframes loadProgress {
-            0% { width: 0%; }
-            30% { width: 40%; }
-            60% { width: 70%; }
-            90% { width: 95%; }
-            100% { width: 100%; }
-        }
-
-        .loading-subtext {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-top: 1rem;
-            opacity: 0;
-            animation: fadeInUp 0.5s ease forwards 1s;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           ENTRY OVERLAY
-           ═══════════════════════════════════════════════════ */
-        #entry-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, #ffeef8, #f3e8ff, #e8f4ff);
-            z-index: 10005;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-
-        #entry-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .entry-card {
-            text-align: center;
-            padding: 3rem 2.5rem;
-            max-width: 420px;
-            width: 90%;
-            animation: modalPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .entry-emoji {
-            font-size: 4.5rem;
-            margin-bottom: 1rem;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .entry-title {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--pink-600);
-            margin-bottom: 0.8rem;
-        }
-
-        .entry-text {
-            color: var(--text-medium);
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           MAIN CONTENT
-           ═══════════════════════════════════════════════════ */
-        #main-content {
-            opacity: 0;
-            transition: opacity 1s ease;
-        }
-
-        #main-content.visible {
-            opacity: 1;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           FLOATING HEARTS BACKGROUND
-           ═══════════════════════════════════════════════════ */
-        .floating-hearts {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .floating-heart {
-            position: absolute;
-            bottom: -60px;
-            animation: floatUp linear infinite;
-            opacity: 0.4;
-            font-size: 1.5rem;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(1);
-                opacity: 0;
-            }
-            10% { opacity: 0.5; }
-            90% { opacity: 0.3; }
-            100% {
-                transform: translateY(-110vh) rotate(360deg) scale(0.5);
-                opacity: 0;
-            }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           MOUSE TRAIL HEARTS
-           ═══════════════════════════════════════════════════ */
-        .mouse-heart {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9998;
-            font-size: 1rem;
-            animation: mouseHeartFade 1.2s ease-out forwards;
-        }
-
-        @keyframes mouseHeartFade {
-            0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
-            100% { opacity: 0; transform: translate(var(--dx), -60px) scale(0.3) rotate(180deg); }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           PARTICLES
-           ═══════════════════════════════════════════════════ */
-        .cute-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 0;
-            border-radius: 50%;
-            animation: particleDrift linear infinite;
-            opacity: 0.25;
-        }
-
-        @keyframes particleDrift {
-            0% { transform: translateY(0) translateX(0) scale(1); }
-            25% { transform: translateY(-25vh) translateX(20px) scale(1.2); }
-            50% { transform: translateY(-50vh) translateX(-15px) scale(0.8); }
-            75% { transform: translateY(-75vh) translateX(25px) scale(1.1); }
-            100% { transform: translateY(-105vh) translateX(-10px) scale(0.6); }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           MUSIC TOGGLE
-           ═══════════════════════════════════════════════════ */
-        #music-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.85);
-            font-size: 1.4rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(231, 130, 180, 0.2);
-        }
-
-        #music-toggle:hover {
-            transform: scale(1.15) rotate(10deg);
-            box-shadow: 0 6px 25px rgba(231, 130, 180, 0.35);
-            background: rgba(255, 255, 255, 0.75);
-        }
-
-        /* ═══════════════════════════════════════════════════
-           GLASSMORPHISM CARDS
-           ═══════════════════════════════════════════════════ */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.75);
-            border-radius: 24px;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 8px 32px var(--glass-shadow);
-            padding: 2.5rem;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
-        }
-
-        /* ═══════════════════════════════════════════════════
-           CONTAINER
-           ═══════════════════════════════════════════════════ */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           HERO SECTION
-           ═══════════════════════════════════════════════════ */
-        .hero {
-            text-align: center;
-            padding: 3rem 0 2rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--pink-400), var(--lavender-500));
-            color: white;
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(240, 101, 149, 0.4); }
-            50% { box-shadow: 0 0 0 12px rgba(240, 101, 149, 0); }
-        }
-
-        .hero h1 {
-            font-size: clamp(1.8rem, 5vw, 3rem);
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--pink-500), var(--lavender-500), var(--blue-400));
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientText 4s ease infinite;
-            line-height: 1.3;
-            margin-bottom: 1.5rem;
-        }
-
-        @keyframes gradientText {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .hero-subtitle {
-            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-            color: var(--text-medium);
-            line-height: 1.8;
-            max-width: 650px;
-            margin: 0 auto 2rem;
-            font-weight: 400;
-        }
-
-        .hero-subtitle strong {
-            color: var(--pink-500);
-            font-weight: 600;
-        }
-
-        /* Crying Programmer Illustration */
-        .programmer-illustration {
-            width: 220px;
-            height: 220px;
-            margin: 1.5rem auto;
-            position: relative;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        .programmer-svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .tear {
-            animation: tearDrop 1.5s ease-in-out infinite;
-        }
-
-        .tear:nth-child(2) {
-            animation-delay: 0.5s;
-        }
-
-        @keyframes tearDrop {
-            0% { opacity: 0; transform: translateY(0); }
-            50% { opacity: 1; }
-            100% { opacity: 0; transform: translateY(15px); }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           BUG REPORT CARD
-           ═══════════════════════════════════════════════════ */
-        .bug-report {
-            margin: 2rem 0;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        .bug-report-header {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 1.8rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px dashed var(--lavender-300);
-        }
-
-        .bug-report-header h2 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .bug-report-header .icon {
-            font-size: 2rem;
-            animation: wiggle 2s ease-in-out infinite;
-        }
-
-        @keyframes wiggle {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-8deg); }
-            75% { transform: rotate(8deg); }
-        }
-
-        .bug-fields {
-            display: grid;
-            gap: 0.8rem;
-            margin-bottom: 1.8rem;
-        }
-
-        .bug-field {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.8rem 1.2rem;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 12px;
-            border-left: 4px solid;
-            font-family: var(--font-code);
-            font-size: 0.88rem;
-            transition: transform 0.3s ease;
-        }
-
-        .bug-field:hover {
-            transform: translateX(6px);
-        }
-
-        .bug-field:nth-child(1) { border-color: var(--pink-400); }
-        .bug-field:nth-child(2) { border-color: #ff6b6b; }
-        .bug-field:nth-child(3) { border-color: var(--lavender-500); }
-        .bug-field:nth-child(4) { border-color: #ffa94d; }
-        .bug-field:nth-child(5) { border-color: #69db7c; }
-
-        .field-label {
-            font-weight: 600;
-            color: var(--text-dark);
-            white-space: nowrap;
-        }
-
-        .field-value {
-            color: var(--text-medium);
-        }
-
-        .funny-lines {
-            margin-top: 1.5rem;
-        }
-
-        .funny-line {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.7rem;
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.8rem;
-            background: linear-gradient(135deg, rgba(255, 240, 246, 0.6), rgba(243, 232, 255, 0.6));
-            border-radius: 14px;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: var(--text-medium);
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .funny-line:hover {
-            background: linear-gradient(135deg, rgba(255, 240, 246, 0.9), rgba(243, 232, 255, 0.9));
-            border-color: var(--pink-200);
-            transform: scale(1.02);
-        }
-
-        .funny-line .emoji {
-            font-size: 1.3rem;
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           TYPEWRITER TEXT
-           ═══════════════════════════════════════════════════ */
-        .typewriter-container {
-            text-align: center;
-            margin: 2.5rem 0;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .typewriter-text {
-            font-family: var(--font-code);
-            font-size: clamp(0.85rem, 2vw, 1.05rem);
-            color: var(--text-medium);
-            display: inline-block;
-            border-right: 2px solid var(--pink-400);
-            padding-right: 4px;
-            animation: blink 0.8s step-end infinite;
-            white-space: nowrap;
-            overflow: hidden;
-        }
-
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           TIMELINE SECTION
-           ═══════════════════════════════════════════════════ */
-        .timeline-section {
-            margin: 2.5rem 0;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        .timeline-section h2 {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 2rem;
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 40px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 14px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(to bottom, var(--pink-300), var(--lavender-400), var(--blue-300));
-            border-radius: 3px;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 1.5rem;
-            padding: 1rem 1.5rem;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            transition: all 0.4s ease;
-            opacity: 0;
-            transform: translateX(-20px);
-        }
-
-        .timeline-item.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .timeline-item:hover {
-            background: rgba(255, 255, 255, 0.7);
-            transform: translateX(6px);
-            box-shadow: 0 4px 20px rgba(231, 130, 180, 0.15);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -33px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 3px solid var(--white);
-            box-shadow: 0 0 0 3px var(--lavender-400);
-        }
-
-        .timeline-item:nth-child(1)::before { background: var(--pink-400); }
-        .timeline-item:nth-child(2)::before { background: var(--lavender-400); }
-        .timeline-item:nth-child(3)::before { background: #ff6b6b; }
-        .timeline-item:nth-child(4)::before { background: #ffa94d; }
-        .timeline-item:nth-child(5)::before { background: var(--blue-400); }
-        .timeline-item:nth-child(6)::before { background: #69db7c; }
-
-        .timeline-step {
-            font-weight: 600;
-            font-size: 0.8rem;
-            color: var(--lavender-500);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.3rem;
-        }
-
-        .timeline-text {
-            font-size: 1rem;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .timeline-status {
-            font-size: 1.2rem;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           MEME SECTION
-           ═══════════════════════════════════════════════════ */
-        .meme-section {
-            margin: 2.5rem 0;
-            animation: fadeInUp 1s ease 0.7s both;
-        }
-
-        .meme-section h2 {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 1.5rem;
-        }
-
-        .meme-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .meme-card {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 16px;
-            padding: 1.5rem;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            transition: all 0.4s ease;
-            cursor: default;
-        }
-
-        .meme-card:hover {
-            transform: translateY(-6px) rotate(-1deg);
-            box-shadow: 0 10px 30px rgba(231, 130, 180, 0.2);
-            background: rgba(255, 255, 255, 0.75);
-        }
-
-        .meme-emoji {
-            font-size: 3rem;
-            margin-bottom: 0.8rem;
-            display: block;
-            animation: wiggle 3s ease-in-out infinite;
-        }
-
-        .meme-text {
-            font-size: 0.9rem;
-            color: var(--text-medium);
-            line-height: 1.5;
-            font-style: italic;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           BUTTONS SECTION
-           ═══════════════════════════════════════════════════ */
-        .buttons-section {
-            text-align: center;
-            margin: 3rem 0 2rem;
-            animation: fadeInUp 1s ease 0.8s both;
-        }
-
-        .buttons-section h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .buttons-section p {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 1.2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2.2rem;
-            border-radius: 16px;
-            border: none;
-            font-family: var(--font-main);
-            font-size: 1.05rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transition: width 0.5s, height 0.5s, top 0.5s, left 0.5s;
-        }
-
-        .btn:active::after {
-            width: 300px;
-            height: 300px;
-            top: calc(50% - 150px);
-            left: calc(50% - 150px);
-        }
-
-        .btn-accept {
-            background: linear-gradient(135deg, var(--pink-400), var(--lavender-500));
-            color: white;
-            box-shadow: 0 4px 20px rgba(240, 101, 149, 0.4);
-        }
-
-        .btn-accept:hover {
-            transform: scale(1.08) translateY(-3px);
-            box-shadow: 0 8px 30px rgba(240, 101, 149, 0.5);
-        }
-
-        .btn-reject {
-            background: rgba(255, 255, 255, 0.6);
-            color: var(--text-medium);
-            border: 2px solid var(--lavender-300);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .btn-reject:hover {
-            transform: scale(1.05) translateY(-2px);
-            background: rgba(255, 255, 255, 0.85);
-            border-color: var(--pink-300);
-        }
-
-        /* ═══════════════════════════════════════════════════
-           SUCCESS SCREEN
-           ═══════════════════════════════════════════════════ */
-        #success-screen {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, #ffeef8ee, #f3e8ffee, #e8f4ffee);
-            z-index: 9990;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            text-align: center;
-            padding: 2rem;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        #success-screen.show {
-            display: flex;
-            animation: fadeIn 0.6s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .success-emoji {
-            font-size: 5rem;
-            animation: successBounce 1s ease infinite;
-            margin-bottom: 1.5rem;
-        }
-
-        @keyframes successBounce {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(1.2) rotate(-5deg); }
-            50% { transform: scale(1) rotate(5deg); }
-            75% { transform: scale(1.1) rotate(-3deg); }
-        }
-
-        .success-title {
-            font-size: clamp(1.5rem, 4vw, 2.2rem);
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--pink-500), var(--lavender-500));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-
-        .success-message {
-            font-size: 1.1rem;
-            color: var(--text-medium);
-            max-width: 500px;
-            line-height: 1.8;
-        }
-
-        .success-hearts {
-            margin-top: 1.5rem;
-            font-size: 2rem;
-            animation: heartBeat 1.5s ease infinite;
-        }
-
-        @keyframes heartBeat {
-            0%, 100% { transform: scale(1); }
-            15% { transform: scale(1.3); }
-            30% { transform: scale(1); }
-            45% { transform: scale(1.15); }
-            60% { transform: scale(1); }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           REJECT MODAL
-           ═══════════════════════════════════════════════════ */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(45, 27, 78, 0.5);
-            backdrop-filter: blur(8px);
-            z-index: 9995;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-        }
-
-        .modal-overlay.show {
-            display: flex;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .modal-content {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 2.5rem;
-            max-width: 450px;
-            width: 100%;
-            text-align: center;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 20px 60px rgba(31, 38, 135, 0.2);
-            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes modalPop {
-            from { transform: scale(0.5) translateY(40px); opacity: 0; }
-            to { transform: scale(1) translateY(0); opacity: 1; }
-        }
-
-        .modal-emoji {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            animation: shake 0.5s ease infinite;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px) rotate(-5deg); }
-            75% { transform: translateX(5px) rotate(5deg); }
-        }
-
-        .modal-hindi {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--pink-500);
-            margin-bottom: 0.8rem;
-            line-height: 1.6;
-        }
-
-        .modal-subtext {
-            font-size: 0.95rem;
-            color: var(--text-medium);
-            margin-bottom: 0.5rem;
-            line-height: 1.6;
-        }
-
-        .modal-countdown {
-            font-family: var(--font-code);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--lavender-500);
-            margin-top: 1rem;
-        }
-
-        .modal-redirect-text {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            margin-top: 0.5rem;
-            font-style: italic;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           CONFETTI
-           ═══════════════════════════════════════════════════ */
-        .confetti-piece {
-            position: fixed;
-            top: -10px;
-            z-index: 9999;
-            pointer-events: none;
-            animation: confettiFall linear forwards;
-        }
-
-        @keyframes confettiFall {
-            0% { transform: translateY(0) rotateZ(0deg) rotateX(0deg); opacity: 1; }
-            100% { transform: translateY(110vh) rotateZ(720deg) rotateX(360deg); opacity: 0; }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           FOOTER
-           ═══════════════════════════════════════════════════ */
-        .footer {
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            font-size: 0.85rem;
-            color: var(--text-light);
-            animation: fadeInUp 1s ease 1s both;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-text {
-            background: rgba(255, 255, 255, 0.4);
-            display: inline-block;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .footer-emoji {
-            margin: 0 0.2rem;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           SCROLL REVEAL
-           ═══════════════════════════════════════════════════ */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ═══════════════════════════════════════════════════
-           RESPONSIVE DESIGN
-           ═══════════════════════════════════════════════════ */
-        @media (max-width: 768px) {
-            .container {
-                padding: 1.2rem 1rem;
-            }
-
-            .glass-card {
-                padding: 1.5rem;
-                border-radius: 18px;
-            }
-
-            .bug-field {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.3rem;
-                font-size: 0.8rem;
-            }
-
-            .btn-group {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-                justify-content: center;
-            }
-
-            .meme-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .programmer-illustration {
-                width: 160px;
-                height: 160px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 0.88rem;
-            }
-
-            .glass-card {
-                padding: 1.2rem;
-            }
-
-            .modal-content {
-                padding: 1.8rem;
-            }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           SPARKLE DECORATION
-           ═══════════════════════════════════════════════════ */
-        .sparkle-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .sparkle {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background: var(--pink-400);
-            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-            animation: sparkleAnim 1.5s ease-in-out infinite;
-        }
-
-        @keyframes sparkleAnim {
-            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
-            50% { opacity: 1; transform: scale(1) rotate(180deg); }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           CODE TERMINAL DECORATION
-           ═══════════════════════════════════════════════════ */
-        .terminal-deco {
-            background: rgba(45, 27, 78, 0.85);
-            border-radius: 12px;
-            padding: 1rem 1.2rem;
-            margin: 1.5rem 0;
-            font-family: var(--font-code);
-            font-size: 0.82rem;
-            color: #d0bfff;
-            line-height: 1.8;
-            overflow-x: auto;
-        }
-
-        .terminal-deco .prompt {
-            color: #69db7c;
-        }
-
-        .terminal-deco .comment {
-            color: #868e96;
-        }
-
-        .terminal-deco .keyword {
-            color: #faa2c1;
-        }
-
-        .terminal-deco .string {
-            color: #a5d8ff;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           HINDI SONGS / LYRICS SECTION
-           ═══════════════════════════════════════════════════ */
-        .songs-section {
-            margin: 2.5rem 0;
-        }
-
-        .songs-section h2 {
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .songs-section .section-subtitle {
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            font-style: italic;
-        }
-
-        .lyrics-carousel {
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            min-height: 260px;
-        }
-
-        .lyric-slide {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 2.5rem;
-            text-align: center;
-            opacity: 0;
-            transform: scale(0.95) translateY(10px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-            pointer-events: none;
-        }
-
-        .lyric-slide.active {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            pointer-events: auto;
-        }
-
-        .lyric-guitar-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.8rem;
-            animation: gentleStrum 2s ease-in-out infinite;
-        }
-
-        @keyframes gentleStrum {
-            0%, 100% { transform: rotate(-5deg) scale(1); }
-            50% { transform: rotate(5deg) scale(1.08); }
-        }
-
-        .lyric-hindi {
-            font-size: clamp(1.1rem, 3vw, 1.5rem);
-            font-weight: 700;
-            color: var(--pink-600);
-            line-height: 1.7;
-            margin-bottom: 0.8rem;
-            letter-spacing: 0.3px;
-        }
-
-        .lyric-meaning {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            font-style: italic;
-            margin-bottom: 0.8rem;
-            line-height: 1.5;
-        }
-
-        .lyric-song-name {
-            font-family: var(--font-code);
-            font-size: 0.75rem;
-            color: var(--lavender-500);
-            background: rgba(151, 117, 250, 0.1);
-            padding: 0.3rem 0.8rem;
-            border-radius: 50px;
-            display: inline-block;
-        }
-
-        .lyrics-dots {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .lyrics-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--lavender-300);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            padding: 0;
-        }
-
-        .lyrics-dot.active {
-            background: var(--pink-400);
-            transform: scale(1.3);
-            box-shadow: 0 0 8px rgba(240, 101, 149, 0.4);
-        }
-
-        .lyrics-dot:hover {
-            background: var(--pink-300);
-            transform: scale(1.2);
-        }
-
-        /* Song Quote Cards Grid */
-        .song-quotes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.2rem;
-            margin-top: 1.5rem;
-        }
-
-        .song-quote-card {
-            background: linear-gradient(135deg, rgba(255, 240, 246, 0.7), rgba(243, 232, 255, 0.7));
-            border-radius: 16px;
-            padding: 1.5rem;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: all 0.4s ease;
-            cursor: default;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .song-quote-card::before {
-            content: '♪';
-            position: absolute;
-            top: -5px;
-            right: 10px;
-            font-size: 3rem;
-            opacity: 0.08;
-            color: var(--pink-500);
-        }
-
-        .song-quote-card:hover {
-            transform: translateY(-5px) rotate(-0.5deg);
-            box-shadow: 0 10px 30px rgba(231, 130, 180, 0.2);
-            background: linear-gradient(135deg, rgba(255, 240, 246, 0.95), rgba(243, 232, 255, 0.95));
-        }
-
-        .song-quote-emoji {
-            font-size: 1.8rem;
-            margin-bottom: 0.6rem;
-            display: block;
-        }
-
-        .song-quote-hindi {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--pink-600);
-            line-height: 1.6;
-            margin-bottom: 0.5rem;
-        }
-
-        .song-quote-source {
-            font-size: 0.75rem;
-            color: var(--lavender-500);
-            font-family: var(--font-code);
-        }
-
-        /* ═══════════════════════════════════════════════════
-           GUITAR DECORATION
-           ═══════════════════════════════════════════════════ */
-        .floating-note {
-            position: fixed;
-            pointer-events: none;
-            z-index: 0;
-            animation: noteFloat linear infinite;
-            opacity: 0.2;
-            font-size: 1.3rem;
-        }
-
-        @keyframes noteFloat {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% { opacity: 0.25; }
-            90% { opacity: 0.15; }
-            100% {
-                transform: translateY(-110vh) translateX(30px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Guitar SVG decoration */
-        .guitar-decoration {
-            text-align: center;
-            margin: 1rem 0;
-        }
-
-        .guitar-decoration svg {
-            width: 80px;
-            height: 80px;
-            animation: gentleStrum 3s ease-in-out infinite;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           SUCCESS SCREEN - UPDATED
-           ═══════════════════════════════════════════════════ */
-        .success-personal-msg {
-            font-size: 1rem;
-            color: var(--text-dark);
-            margin-top: 1.5rem;
-            padding: 1.2rem 1.8rem;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 16px;
-            border: 1px solid var(--pink-200);
-            max-width: 520px;
-            line-height: 1.8;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        .success-personal-msg .hindi-msg {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--pink-600);
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .success-personal-msg .effort-note {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            font-style: italic;
-        }
-
-        @media (max-width: 768px) {
-            .song-quotes-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .lyric-slide {
-                padding: 1.5rem 1.2rem;
-            }
-
-            .lyrics-carousel {
-                min-height: 280px;
-            }
-        }
-    </style>
+    <title>Happy Birthday Garimaa ❤️ | My Beautiful Rakhi</title>
+    <meta name="description" content="A magical birthday surprise for the most beautiful girl in the world — Garimaa. Happy Birthday, my Rakhi ❤️">
+    <link rel="stylesheet" href="style.css">
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
     <!-- ═══════════════════════════════════════════════════
-         ENTRY OVERLAY
+         CUSTOM CURSOR
          ═══════════════════════════════════════════════════ -->
-    <div id="entry-overlay">
-        <div class="entry-card glass-card">
-            <div class="entry-emoji">💌</div>
-            <h2 class="entry-title">For Tanuu Only</h2>
-            <p class="entry-text">Make sure your volume is turned up for the full experience before opening! 🎵</p>
-            <button class="btn btn-accept" id="start-btn">
-                Open Message 💖
-            </button>
-        </div>
-    </div>
+    <div class="cursor-glow"></div>
+    <div class="cursor-dot"></div>
 
     <!-- ═══════════════════════════════════════════════════
          LOADING SCREEN
          ═══════════════════════════════════════════════════ -->
     <div id="loading-screen">
-        <div class="loading-emoji">👨‍💻</div>
-        <div class="loading-text">Compiling Apology...</div>
+        <div class="loading-heart">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b8a"/>
+                        <stop offset="50%" style="stop-color:#ff85a1"/>
+                        <stop offset="100%" style="stop-color:#e05780"/>
+                    </linearGradient>
+                    <filter id="heartGlow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <path d="M50 88 C25 65, 5 50, 5 30 C5 15, 18 5, 30 5 C38 5, 45 10, 50 18 C55 10, 62 5, 70 5 C82 5, 95 15, 95 30 C95 50, 75 65, 50 88Z"
+                      fill="url(#heartGrad)" filter="url(#heartGlow)"/>
+            </svg>
+        </div>
+        <div id="loading-text" class="loading-text"></div>
+        <div id="loading-percentage" class="loading-percentage"></div>
         <div class="loading-bar-container">
             <div class="loading-bar"></div>
         </div>
-        <div class="loading-subtext">// please wait, this is very important</div>
     </div>
 
     <!-- ═══════════════════════════════════════════════════
-         FLOATING HEARTS
+         BACKGROUND MUSIC
          ═══════════════════════════════════════════════════ -->
-    <div class="floating-hearts" id="floating-hearts"></div>
+    <!-- Place your MP3 file at: music/ishq.mp3 -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music/ishq.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" aria-label="Toggle Music">🎵</button>
 
     <!-- ═══════════════════════════════════════════════════
-         MUSIC TOGGLE
+         ANIMATED NIGHT SKY BACKGROUND
          ═══════════════════════════════════════════════════ -->
-    <button id="music-toggle" title="Toggle Background Music" aria-label="Toggle background music">🔇</button>
+    <div id="night-sky">
+        <div class="moon"></div>
+    </div>
+
+    <!-- SPARKLE OVERLAY -->
+    <div class="sparkle-container"></div>
 
     <!-- ═══════════════════════════════════════════════════
          MAIN CONTENT
          ═══════════════════════════════════════════════════ -->
     <div id="main-content">
-        <div class="container">
-            <!-- HERO SECTION -->
-            <section class="hero" id="hero-section">
-                <div class="hero-badge">⚠️ OPERATION FORGIVENESS.EXE</div>
-                <h1>🚨 Critical System Error Detected 🚨</h1>
-                <p class="hero-subtitle">
-                    Dear <strong>Tanuu</strong>, a serious issue has been detected in our friendship server.
-                    After extensive debugging, I discovered that <strong>I am the bug</strong>. 🐛
-                </p>
 
-                <!-- Crying Programmer Illustration -->
-                <div class="programmer-illustration">
-                    <svg class="programmer-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Laptop -->
-                        <rect x="40" y="120" width="120" height="75" rx="8" fill="#e5dbff" stroke="#b197fc" stroke-width="2"/>
-                        <rect x="48" y="128" width="104" height="55" rx="4" fill="#2d1b4e"/>
-                        <!-- Screen content -->
-                        <text x="60" y="148" fill="#ff6b6b" font-family="monospace" font-size="10">ERROR 404</text>
-                        <text x="60" y="162" fill="#69db7c" font-family="monospace" font-size="8">friendship.js</text>
-                        <text x="60" y="174" fill="#faa2c1" font-family="monospace" font-size="8">// I'm sorry 😢</text>
-                        <!-- Keyboard -->
-                        <rect x="35" y="195" width="130" height="5" rx="2" fill="#d0bfff"/>
-                        <!-- Programmer head -->
-                        <circle cx="100" cy="80" r="30" fill="#ffeaa7"/>
-                        <!-- Hair -->
-                        <path d="M70 75 Q72 50 100 48 Q128 50 130 75" fill="#2d1b4e"/>
-                        <!-- Sad eyes -->
-                        <ellipse cx="88" cy="82" rx="5" ry="6" fill="#2d1b4e"/>
-                        <ellipse cx="112" cy="82" rx="5" ry="6" fill="#2d1b4e"/>
-                        <circle cx="86" cy="80" r="2" fill="white"/>
-                        <circle cx="110" cy="80" r="2" fill="white"/>
-                        <!-- Sad mouth -->
-                        <path d="M88 95 Q100 88 112 95" stroke="#2d1b4e" stroke-width="2" fill="none"/>
-                        <!-- Tears -->
-                        <g class="tear">
-                            <ellipse cx="82" cy="90" rx="2" ry="3" fill="#74c0fc"/>
-                        </g>
-                        <g class="tear">
-                            <ellipse cx="118" cy="90" rx="2" ry="3" fill="#74c0fc"/>
-                        </g>
-                        <!-- Body -->
-                        <rect x="80" y="110" width="40" height="30" rx="5" fill="#d0bfff"/>
-                        <!-- Arms -->
-                        <rect x="55" y="120" width="30" height="8" rx="4" fill="#ffeaa7" transform="rotate(-10, 55, 120)"/>
-                        <rect x="115" y="120" width="30" height="8" rx="4" fill="#ffeaa7" transform="rotate(10, 145, 120)"/>
-                    </svg>
-                </div>
-            </section>
-
-            <!-- TERMINAL DECORATION -->
-            <div class="terminal-deco reveal">
-                <span class="prompt">tanuu@friendship-server:~$</span> <span class="keyword">diagnose</span> --issue <span class="string">"best_friend_angry"</span><br>
-                <span class="comment">// Scanning for root cause...</span><br>
-                <span class="comment">// Result: You (the developer) are the bug 🐛</span><br>
-                <span class="prompt">tanuu@friendship-server:~$</span> <span class="keyword">deploy</span> --patch <span class="string">"unlimited_sorry.v2"</span><br>
-                <span class="comment">// Deploying apology... 💖</span>
+        <!-- ═══════════════════════════════════════════════
+             HERO / FIRST SCREEN
+             ═══════════════════════════════════════════════ -->
+        <section id="hero">
+            <div class="hero-sparkle">
+                <span style="left:10%;top:20%;--delay:0s"></span>
+                <span style="left:85%;top:15%;--delay:0.5s"></span>
+                <span style="left:20%;top:70%;--delay:1s"></span>
+                <span style="left:75%;top:60%;--delay:1.5s"></span>
+                <span style="left:50%;top:30%;--delay:2s"></span>
+                <span style="left:30%;top:85%;--delay:0.8s"></span>
+                <span style="left:90%;top:80%;--delay:1.3s"></span>
+                <span style="left:5%;top:50%;--delay:1.8s"></span>
             </div>
 
-            <!-- BUG REPORT CARD -->
-            <div class="glass-card bug-report reveal" id="bug-report">
-                <div class="bug-report-header">
-                    <span class="icon">🐛</span>
-                    <h2>Official Bug Report</h2>
-                </div>
+            <p class="hero-subtitle-pre">✨ A Celebration of Love ✨</p>
 
-                <div class="bug-fields">
-                    <div class="bug-field">
-                        <span class="field-label">Error Code:</span>
-                        <span class="field-value">FRIENDSHIP_404</span>
-                    </div>
-                    <div class="bug-field">
-                        <span class="field-label">Severity:</span>
-                        <span class="field-value">🔴 CRITICAL</span>
-                    </div>
-                    <div class="bug-field">
-                        <span class="field-label">Root Cause:</span>
-                        <span class="field-value">My stupidity 🤦‍♂️</span>
-                    </div>
-                    <div class="bug-field">
-                        <span class="field-label">Impact:</span>
-                        <span class="field-value">Best Friend Angry 😤</span>
-                    </div>
-                    <div class="bug-field">
-                        <span class="field-label">Proposed Fix:</span>
-                        <span class="field-value">Unlimited Sorry Patches 💝</span>
-                    </div>
-                </div>
+            <h1 class="hero-title">Happy Birthday</h1>
 
-                <div class="funny-lines">
-                    <div class="funny-line">
-                        <span class="emoji">🔄</span>
-                        <span>I tried restarting my brain but the bug remains.</span>
-                    </div>
-                    <div class="funny-line">
-                        <span class="emoji">🔍</span>
-                        <span>My debugging skills failed when it came to understanding your feelings.</span>
-                    </div>
-                    <div class="funny-line">
-                        <span class="emoji">💐</span>
-                        <span>I sincerely apologize for whatever mistake I made. Please install the forgiveness update.</span>
-                    </div>
-                </div>
+            <div class="hero-name">Garimaa ❤️</div>
+
+            <p class="hero-nickname">My Rakhi</p>
+
+            <div class="hero-typing">
+                <span id="hero-typing-text"></span>
+                <span class="typing-cursor"></span>
             </div>
 
-            <!-- TYPEWRITER -->
-            <div class="typewriter-container reveal">
-                <div class="glass-card" style="display: inline-block; padding: 1.2rem 2rem;">
-                    <span id="typewriter" class="typewriter-text"></span>
-                </div>
+            <button class="btn-heart" onclick="triggerSurprise()" id="btn-touch-heart">
+                <span>Touch My Heart</span>
+                <span class="heart-icon">❤️</span>
+            </button>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+             SURPRISE 1 OVERLAY
+             ═══════════════════════════════════════════════ -->
+        <div id="surprise-overlay">
+            <div class="surprise-heart-container">
+                <svg class="surprise-heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="surpriseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b8a"/>
+                            <stop offset="100%" style="stop-color:#c74b7a"/>
+                        </linearGradient>
+                        <filter id="surpriseGlow">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path d="M50 88 C25 65, 5 50, 5 30 C5 15, 18 5, 30 5 C38 5, 45 10, 50 18 C55 10, 62 5, 70 5 C82 5, 95 15, 95 30 C95 50, 75 65, 50 88Z"
+                          fill="url(#surpriseGrad)" filter="url(#surpriseGlow)"/>
+                </svg>
             </div>
-
-            <!-- TIMELINE SECTION -->
-            <section class="timeline-section reveal" id="timeline-section">
-                <h2>📋 Incident Timeline</h2>
-                <div class="glass-card">
-                    <div class="timeline">
-                        <div class="timeline-item" data-delay="0">
-                            <div class="timeline-step">Step 1</div>
-                            <div class="timeline-text">
-                                <span class="timeline-status">✅</span>
-                                Friendship Initialized
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-delay="100">
-                            <div class="timeline-step">Step 2</div>
-                            <div class="timeline-text">
-                                <span class="timeline-status">✅</span>
-                                Fun Memories Stored
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-delay="200">
-                            <div class="timeline-step">Step 3</div>
-                            <div class="timeline-text">
-                                <span class="timeline-status">❌</span>
-                                Unexpected Argument
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-delay="300">
-                            <div class="timeline-step">Step 4</div>
-                            <div class="timeline-text">
-                                <span class="timeline-status">🚨</span>
-                                Best Friend Angry
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-delay="400">
-                            <div class="timeline-step">Step 5</div>
-                            <div class="timeline-text">
-                                <span class="timeline-status">🔄</span>
-                                Deploying Apology Patch
-                            </div>
-                        </div>
-                        <div class="timeline-item" data-delay="500">
-                            <div class="timeline-step">Step 6</div>
-                            <div class="timeline-text">
-                                <span class="timeline-status">⏳</span>
-                                Awaiting Forgiveness Response
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 🎸 HINDI ROMANTIC SONGS SECTION -->
-            <section class="songs-section reveal" id="songs-section">
-                <h2>🎸 Dil Se Sorry — The Playlist</h2>
-                <p class="section-subtitle">Because a guitarist's best friend deserves apology in lyrics she loves 🎶</p>
-
-                <div class="glass-card">
-                    <!-- Lyrics Carousel -->
-                    <div class="lyrics-carousel" id="lyrics-carousel">
-                        <div class="lyric-slide active" data-index="0">
-                            <span class="lyric-guitar-icon">🎸</span>
-                            <div class="lyric-hindi">"बर्बाद कर रहा हूँ खुद को तेरे लिए<br>तू मिल जाए तो जी लूँ, ना मिले तो मर जाऊँ"</div>
-                            <div class="lyric-meaning">I'm destroying myself for you... if I find you I'll live, otherwise I'll fade away</div>
-                            <span class="lyric-song-name">🎵 Barbaad — Laqshay Kapoor</span>
-                        </div>
-                        <div class="lyric-slide" data-index="1">
-                            <span class="lyric-guitar-icon">🎵</span>
-                            <div class="lyric-hindi">"तुम ही हो, अब तुम ही हो<br>ज़िन्दगी अब तुम ही हो<br>चैन भी, मेरा दर्द भी<br>मेरी आशिक़ी अब तुम ही हो"</div>
-                            <div class="lyric-meaning">You're my everything — my peace, my pain, my whole existence</div>
-                            <span class="lyric-song-name">🎵 Tum Hi Ho — Arijit Singh</span>
-                        </div>
-                        <div class="lyric-slide" data-index="2">
-                            <span class="lyric-guitar-icon">💔</span>
-                            <div class="lyric-hindi">"आछा चलता हूँ दुआओं में याद रखना<br>मेरे ज़ेहन में है तस्वीर तेरी"</div>
-                            <div class="lyric-meaning">I'll go now… keep me in your prayers. Your picture lives in my mind forever</div>
-                            <span class="lyric-song-name">🎵 Channa Mereya — Arijit Singh</span>
-                        </div>
-                        <div class="lyric-slide" data-index="3">
-                            <span class="lyric-guitar-icon">🌙</span>
-                            <div class="lyric-hindi">"अगर तुम साथ हो<br>तो मुझे क्या डर है<br>ये जहाँ चाहे मुझे ना अपनाए<br>तुम तो अपना लो"</div>
-                            <div class="lyric-meaning">If you're with me, I fear nothing. Even if the world rejects me, just accept me</div>
-                            <span class="lyric-song-name">🎵 Agar Tum Saath Ho — Arijit Singh</span>
-                        </div>
-                        <div class="lyric-slide" data-index="4">
-                            <span class="lyric-guitar-icon">🦋</span>
-                            <div class="lyric-hindi">"फिर भी तुमको चाहूँगा<br>मैं फिर भी तुमको चाहूँगा<br>दिल में तेरा ही ख़याल है<br>तू ख़ुदा मेरा बस एक तू"</div>
-                            <div class="lyric-meaning">I'll still love you no matter what… you're the only thought in my heart</div>
-                            <span class="lyric-song-name">🎵 Phir Bhi Tumko Chaahunga — Arijit Singh</span>
-                        </div>
-                        <div class="lyric-slide" data-index="5">
-                            <span class="lyric-guitar-icon">✨</span>
-                            <div class="lyric-hindi">"तुझे कितना चाहने लगे हम<br>ये तो हम खुद भी जानते नहीं<br>तू बता दुनिया मिले ना मिले<br>तुझसे मिलना हमारा नसीब है"</div>
-                            <div class="lyric-meaning">How much I've started loving you — even I don't know. Meeting you is my destiny</div>
-                            <span class="lyric-song-name">🎵 Tujhe Kitna Chahne Lage — Arijit Singh</span>
-                        </div>
-                        <div class="lyric-slide" data-index="6">
-                            <span class="lyric-guitar-icon">🌊</span>
-                            <div class="lyric-hindi">"हवाएँ बहक गई हैं<br>ये रातें महक गई हैं<br>आँखें बंद हो तो कोई<br>ज़रा मुझे बुलाए"</div>
-                            <div class="lyric-meaning">The winds have gone astray, the nights are fragrant... when I close my eyes, someone call me back</div>
-                            <span class="lyric-song-name">🎵 Hawayein — Arijit Singh</span>
-                        </div>
-                        <div class="lyric-slide" data-index="7">
-                            <span class="lyric-guitar-icon">💫</span>
-                            <div class="lyric-hindi">"रब्बा मैं तो मर गया ओए<br>हाय मैं तो मर गया<br>तेरे बिना जी लगदा ना<br>तू मेरा दिलबर"</div>
-                            <div class="lyric-meaning">Oh God, I'm dying without you... I can't live without you, you're my beloved</div>
-                            <span class="lyric-song-name">🎵 Raabta — Arijit Singh</span>
-                        </div>
-                    </div>
-
-                    <!-- Carousel Dots -->
-                    <div class="lyrics-dots" id="lyrics-dots"></div>
-                </div>
-
-                <!-- Song Quote Cards -->
-                <div class="song-quotes-grid">
-                    <div class="song-quote-card">
-                        <span class="song-quote-emoji">🎸</span>
-                        <div class="song-quote-hindi">"तेरे बिना जीना मुझे आया नहीं"</div>
-                        <div class="song-quote-source">~ Tere Bina | Arijit Singh</div>
-                    </div>
-                    <div class="song-quote-card">
-                        <span class="song-quote-emoji">💕</span>
-                        <div class="song-quote-hindi">"मैं तेनू समझावाँ की ना तेरे बिना लगदा जी"</div>
-                        <div class="song-quote-source">~ Tum Hi Ho | Arijit Singh</div>
-                    </div>
-                    <div class="song-quote-card">
-                        <span class="song-quote-emoji">🥺</span>
-                        <div class="song-quote-hindi">"ये दूरियाँ गले से लगा लो, ना रोको मुझे ना टोको"</div>
-                        <div class="song-quote-source">~ Duriyan | Barbaad Vibes</div>
-                    </div>
-                    <div class="song-quote-card">
-                        <span class="song-quote-emoji">🌸</span>
-                        <div class="song-quote-hindi">"सुन ले ज़रा, दिल की दुआ, तू रूठ जाए तो क्या करूँ"</div>
-                        <div class="song-quote-source">~ From my broken heart 💔</div>
-                    </div>
-                    <div class="song-quote-card">
-                        <span class="song-quote-emoji">😭</span>
-                        <div class="song-quote-hindi">"बर्बाद हो गया हूँ मैं तेरे बिना, अब तू ही बता क्या करूँ"</div>
-                        <div class="song-quote-source">~ Barbaad | My Current State</div>
-                    </div>
-                    <div class="song-quote-card">
-                        <span class="song-quote-emoji">🎵</span>
-                        <div class="song-quote-hindi">"खैर मंगदी मैं तेरी, तू जो मेरी ना हुई तो किसी की ना होवे"</div>
-                        <div class="song-quote-source">~ Khaer Mangdi | Friendship Edition</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- MEME SECTION -->
-            <section class="meme-section reveal" id="meme-section">
-                <h2>💻 Programmer Confessions</h2>
-                <div class="meme-grid">
-                    <div class="meme-card">
-                        <span class="meme-emoji">😭</span>
-                        <p class="meme-text">"I can debug 1000 lines of code but I can't debug our friendship issues"</p>
-                    </div>
-                    <div class="meme-card">
-                        <span class="meme-emoji">🙏</span>
-                        <p class="meme-text">"If sorry was a function, I'd call it in an infinite loop for you"</p>
-                    </div>
-                    <div class="meme-card">
-                        <span class="meme-emoji">🎸</span>
-                        <p class="meme-text">"Tera guitar sunke dil pighal jaata hai, par tu gussa hoke dil tod deti hai"</p>
-                    </div>
-                    <div class="meme-card">
-                        <span class="meme-emoji">🐛</span>
-                        <p class="meme-text">"I'm a CSE student who can't even handle a simple if-else: if (friend upset) → don't be stupid"</p>
-                    </div>
-                    <div class="meme-card">
-                        <span class="meme-emoji">☕</span>
-                        <p class="meme-text">"Raat ke 6 ghante lagaye ye page banane mein — itna dedication toh exams mein bhi nahi dikhaya"</p>
-                    </div>
-                    <div class="meme-card">
-                        <span class="meme-emoji">🎵</span>
-                        <p class="meme-text">"Arijit Singh ki saari sad songs loop pe chal rahi hain jab se tune baat karna band kiya"</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- BUTTONS SECTION -->
-            <section class="buttons-section reveal" id="buttons-section">
-                <h2>🎯 User Input Required</h2>
-                <p>The system requires your response to proceed. Choose wisely (but there's really only one correct answer) 😉</p>
-                <div class="btn-group">
-                    <button class="btn btn-accept" id="btn-accept">
-                        💖 Accept Apology
-                    </button>
-                    <button class="btn btn-reject" id="btn-reject">
-                        ❌ Reject Apology
-                    </button>
-                </div>
-            </section>
+            <p class="surprise-text">
+                Every heartbeat whispers only one name...
+            </p>
+            <p class="surprise-name">Garimaa ❤️</p>
+            <button class="surprise-close" onclick="closeSurprise()">Continue the Journey ✨</button>
         </div>
 
-        <!-- FOOTER -->
-        <footer class="footer">
-            <div class="footer-text">
-                Made with
-                <span class="footer-emoji">🖥️</span> HTML,
-                <span class="footer-emoji">🎨</span> CSS,
-                <span class="footer-emoji">⚡</span> JavaScript,
-                <span class="footer-emoji">☕</span> caffeine,
-                <span class="footer-emoji">😢</span> regret, and
-                <span class="footer-emoji">💖</span> friendship.
+        <!-- ═══════════════════════════════════════════════
+             SECTION DIVIDER
+             ═══════════════════════════════════════════════ -->
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             LOVE LETTER SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="love-letter">
+            <div class="letter-card glass-card card-3d reveal">
+                <h2 class="letter-title">To My Dearest Rakhi ❤️</h2>
+
+                <div class="letter-body">
+                    <p>
+                        My dearest Garimaa, my beautiful Rakhi, on this special day when the stars aligned to bring you into this world, I want you to know that you are the most precious gift life has ever given me. Before you, my world was a canvas without colors, a sky without stars, a heart without a beat. But then you came, and everything changed forever.
+                    </p>
+                    <p>
+                        You have no idea how beautiful you are — not just in the way the moonlight envies your glow, or the way flowers blush when you walk past them, but in the way your soul touches everyone around you. Your kindness is like the gentle breeze of Rajasthan that soothes the burning desert, your laughter is the sweetest melody that echoes in the chambers of my heart, and your love is the oasis I have been searching for all my life.
+                    </p>
+                    <p>
+                        Every single day with you feels like a festival — you turn ordinary moments into extraordinary memories. When you smile, the whole world stops for a second just to admire. When you speak, even the wind pauses to listen. You are the poetry I could never write, the dream I never want to wake from, and the prayer that was answered even before I whispered it.
+                    </p>
+                    <p>
+                        You changed my life in ways words cannot capture. You taught me what it means to love selflessly, to care endlessly, and to believe in the magic of togetherness. Because of you, every morning is brighter, every night is more peaceful, and every heartbeat carries your name.
+                    </p>
+                    <p>
+                        I am grateful — so deeply, immensely grateful — for every moment, every memory, every laugh, every tear we have shared. You are not just my love; you are my strength, my inspiration, my home. On this birthday, I wish you all the happiness in this universe and beyond. May every dream you have ever dreamed come true, may every prayer be answered, and may life give you everything your beautiful heart deserves.
+                    </p>
+                    <p>
+                        I promise to stand by your side — through every storm and every sunrise, through every challenge and every celebration. I promise to love you more with each passing second, to protect your smile, and to make every day of your life feel as magical as you make mine.
+                    </p>
+                </div>
+
+                <p class="letter-closing">I Love You Forever ❤️</p>
+
+                <p class="letter-signature">~ Forever Yours</p>
             </div>
-        </footer>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             PHOTO GALLERY SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="gallery">
+            <div class="container">
+                <h2 class="gallery-title reveal">Our Beautiful Moments</h2>
+
+                <div class="gallery-grid">
+                    <!-- Replace these placeholder images with your real photos -->
+                    <!-- Place photos in images/ folder: photo1.jpg, photo2.jpg, etc. -->
+                    <div class="gallery-item reveal" onclick="openLightbox('images/photo1.jpg')">
+                        <img src="images/photo1.jpg" alt="Our Memory 1" onerror="this.style.background='linear-gradient(135deg, #1a0a2e, #2d1b4e)'; this.style.display='block';">
+                        <div class="gallery-item-overlay"><span>Our Memory ❤️</span></div>
+                    </div>
+                    <div class="gallery-item reveal" onclick="openLightbox('images/photo2.jpg')">
+                        <img src="images/photo2.jpg" alt="Our Memory 2" onerror="this.style.background='linear-gradient(135deg, #2d1b4e, #1a0a2e)'; this.style.display='block';">
+                        <div class="gallery-item-overlay"><span>Beautiful Times 💕</span></div>
+                    </div>
+                    <div class="gallery-item reveal" onclick="openLightbox('images/photo3.jpg')">
+                        <img src="images/photo3.jpg" alt="Our Memory 3" onerror="this.style.background='linear-gradient(135deg, #1a0a2e, #0d1b3e)'; this.style.display='block';">
+                        <div class="gallery-item-overlay"><span>Precious Moments 💖</span></div>
+                    </div>
+                    <div class="gallery-item reveal" onclick="openLightbox('images/photo4.jpg')">
+                        <img src="images/photo4.jpg" alt="Our Memory 4" onerror="this.style.background='linear-gradient(135deg, #0d1b3e, #1a0a2e)'; this.style.display='block';">
+                        <div class="gallery-item-overlay"><span>Together Forever 💗</span></div>
+                    </div>
+                    <div class="gallery-item reveal" onclick="openLightbox('images/photo5.jpg')">
+                        <img src="images/photo5.jpg" alt="Our Memory 5" onerror="this.style.background='linear-gradient(135deg, #1a0a2e, #2d1b4e)'; this.style.display='block';">
+                        <div class="gallery-item-overlay"><span>My World 💝</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Lightbox -->
+        <div id="gallery-lightbox">
+            <div class="lightbox-hearts"></div>
+            <img id="lightbox-img" class="lightbox-image" src="" alt="Our Memory">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        </div>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             TIMELINE SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="timeline-section">
+            <div class="container">
+                <h2 class="timeline-title reveal">Our Love Story</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item reveal-left">
+                        <span class="timeline-emoji">✨</span>
+                        <h3 class="timeline-label">The Day We Met</h3>
+                        <p class="timeline-desc">A moment that changed everything. The universe conspired to bring two souls together, and nothing was ever the same again.</p>
+                    </div>
+
+                    <div class="timeline-item reveal-right">
+                        <span class="timeline-emoji">❤️</span>
+                        <h3 class="timeline-label">First Conversation</h3>
+                        <p class="timeline-desc">Words turned into feelings, feelings turned into a bond that no distance or time could ever break. That first chat was magic.</p>
+                    </div>
+
+                    <div class="timeline-item reveal-left">
+                        <span class="timeline-emoji">🌸</span>
+                        <h3 class="timeline-label">Beautiful Memories</h3>
+                        <p class="timeline-desc">Every laugh shared, every secret whispered, every dream woven together — these moments became the tapestry of our love.</p>
+                    </div>
+
+                    <div class="timeline-item reveal-right">
+                        <span class="timeline-emoji">💕</span>
+                        <h3 class="timeline-label">Today... The Most Beautiful Birthday</h3>
+                        <p class="timeline-desc">Today we celebrate the most beautiful girl in the world. A day when heaven sent its finest angel to earth. Happy Birthday, my love!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             LOVE COUNTER SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="love-counter">
+            <div class="container">
+                <h2 class="counter-title reveal">Every Second, My Love Grows</h2>
+                <p class="counter-subtitle reveal">Since the moment our hearts connected</p>
+
+                <div class="counter-grid reveal">
+                    <div class="counter-box glass-card">
+                        <span class="counter-number" id="counter-days">000</span>
+                        <span class="counter-label">Days</span>
+                    </div>
+                    <div class="counter-box glass-card">
+                        <span class="counter-number" id="counter-hours">00</span>
+                        <span class="counter-label">Hours</span>
+                    </div>
+                    <div class="counter-box glass-card">
+                        <span class="counter-number" id="counter-minutes">00</span>
+                        <span class="counter-label">Minutes</span>
+                    </div>
+                    <div class="counter-box glass-card">
+                        <span class="counter-number" id="counter-seconds">00</span>
+                        <span class="counter-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             SHAYARI SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="shayari-section">
+            <div class="container">
+                <h2 class="shayari-title reveal">Dil Ki Shayari 💝</h2>
+
+                <div class="shayari-card glass-card reveal">
+                    <span class="shayari-number">01</span>
+                    <p class="shayari-text">
+                        Teri muskaan se roshan meri har subah hoti hai,<br>
+                        Teri baaton se meri har shaam haseen hoti hai.<br>
+                        Aaj dua hai Rab se bas itni si,<br>
+                        Har janam mein tu hi meri zindagi hoti hai.
+                    </p>
+                </div>
+
+                <div class="shayari-card glass-card reveal">
+                    <span class="shayari-number">02</span>
+                    <p class="shayari-text">
+                        Chaand bhi sharma jaaye tera noor dekhkar,<br>
+                        Phool bhi muskuraaye tera chehra dekhkar.<br>
+                        Janamdin tera khushiyon se bhar jaaye,<br>
+                        Yehi dua karta hoon har pal Rab se.
+                    </p>
+                </div>
+
+                <div class="shayari-card glass-card reveal">
+                    <span class="shayari-number">03</span>
+                    <p class="shayari-text">
+                        Tu meri dua bhi hai,<br>
+                        Tu meri khushi bhi hai,<br>
+                        Tu meri zindagi ki sabse khoobsurat wajah bhi hai.
+                    </p>
+                </div>
+
+                <div class="shayari-card glass-card reveal">
+                    <span class="shayari-number">04</span>
+                    <p class="shayari-text">
+                        Har khushi tere kadmon ko choome,<br>
+                        Har dua tujhe Rab se mil jaaye.<br>
+                        Janamdin tera itna haseen ho,<br>
+                        Ki har lamha yaad ban jaaye.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             ROMANTIC QUOTES SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="quotes-section">
+            <div class="container">
+                <h2 class="quotes-title reveal">Words of Love</h2>
+
+                <div class="quote-display glass-card reveal">
+                    <p class="quote-text" id="quote-text">You are my favorite notification. ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             SURPRISE GIFT SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="gift-section">
+            <div class="container">
+                <h2 class="gift-title reveal">A Special Surprise</h2>
+
+                <button class="btn-gift reveal" onclick="openGift()" id="btn-open-gift">
+                    <span>Open Secret Gift</span>
+                    <span class="gift-emoji">🎁</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Gift Overlay -->
+        <div id="gift-overlay">
+            <div class="gift-box">🎁</div>
+            <p class="gift-message">"You are the greatest gift life ever gave me."</p>
+            <button class="gift-close" onclick="closeGift()">Close ✨</button>
+        </div>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             WISHES SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="wishes-section">
+            <div class="container">
+                <h2 class="wishes-title reveal">Birthday Wishes ✨</h2>
+                <div id="wishes-container" class="wishes-container" style="min-height: 300px; position: relative;">
+                    <!-- Wishes are dynamically injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             FINAL SECTION
+             ═══════════════════════════════════════════════ -->
+        <section id="final-section">
+            <div class="final-moon reveal"></div>
+
+            <h2 class="final-title reveal">Happy Birthday</h2>
+            <p class="final-subtitle reveal">My Beautiful Rakhi ❤️</p>
+            <p class="final-message reveal">
+                "I Love You More Than Words Can Ever Explain."
+            </p>
+
+            <div class="infinite-hearts"></div>
+        </section>
+
+        <div class="section-divider">✦ ✦ ✦</div>
+
+        <!-- ═══════════════════════════════════════════════
+             ENDING SURPRISE
+             ═══════════════════════════════════════════════ -->
+        <section id="ending-surprise">
+            <div class="ending-text">
+                <span class="line1">Forever</span>
+                <span class="line2">You</span>
+                <span class="line3">&</span>
+                <span class="line4">Me <span class="ending-heart">❤️</span></span>
+            </div>
+        </section>
+
+        <!-- Footer spacer -->
+        <div style="height: 100px;"></div>
+
     </div>
 
     <!-- ═══════════════════════════════════════════════════
-         SUCCESS SCREEN
+         SCRIPTS
          ═══════════════════════════════════════════════════ -->
-    <div id="success-screen">
-        <div class="success-emoji">🎉</div>
-        <h2 class="success-title">Friendship Server Restored Successfully ❤️</h2>
-        <p class="success-message">
-            Thank you for accepting this emergency patch update.<br>
-            All systems are back online. Happiness level: <strong>100%</strong>.<br>
-            Friendship.exe is now running smoothly. 💖
-        </p>
-        <div class="success-personal-msg">
-            <span class="hindi-msg">मुझे पता ही था पागल औरत 😭💖</span>
-            <span class="hindi-msg" style="font-size: 0.95rem;">मेरा दिमाग खराब कर दिया है तूने!</span>
-            <span class="effort-note">रात के 6 hours लग गए ये काम करते करते... 😤💻<br>Itna dedication toh placements mein bhi nahi dikhaya bro 😂</span>
-        </div>
-        <div class="success-hearts">💕💗💖💝💘</div>
-    </div>
+    <script src="script.js"></script>
 
-    <!-- ═══════════════════════════════════════════════════
-         REJECT MODAL
-         ═══════════════════════════════════════════════════ -->
-    <div class="modal-overlay" id="reject-modal">
-        <div class="modal-content">
-            <div class="modal-emoji">😭</div>
-            <div class="modal-hindi">ओए चुड़ैल 😭</div>
-            <div class="modal-subtext">ज्यादा होशियार मत बन।</div>
-            <div class="modal-subtext">जल्दी जल्दी Accept कर। 💖</div>
-            <div class="modal-subtext" style="margin-top: 0.8rem; font-style: italic; font-size: 0.85rem;">
-                System automatically redirecting back to apology page...
-            </div>
-            <div class="modal-countdown" id="modal-countdown">5</div>
-            <div class="modal-redirect-text">⏳ Redirecting in <span id="countdown-text">5</span> seconds...</div>
-        </div>
-    </div>
-
-    <!-- ═══════════════════════════════════════════════════
-         JAVASCRIPT
-         ═══════════════════════════════════════════════════ -->
-    <script>
-        // ═══════════════════════════════════════════════════
-        // ENTRY & LOADING SEQUENCE
-        // ═══════════════════════════════════════════════════
-        document.getElementById('start-btn').addEventListener('click', () => {
-            const btn = document.getElementById('start-btn');
-            
-            // Only proceed if YouTube player is ready
-            if (!isPlayerReady) {
-                btn.textContent = 'Loading audio... ⏳';
-                btn.style.opacity = '0.7';
-                
-                // Keep checking until ready
-                const checkReady = setInterval(() => {
-                    if (isPlayerReady) {
-                        clearInterval(checkReady);
-                        startExperience();
-                    }
-                }, 500);
-                return;
-            }
-            
-            startExperience();
-        });
-
-        function startExperience() {
-            // Start music immediately
-            if (ytPlayer && isPlayerReady) {
-                ytPlayer.playVideo();
-                musicPlaying = true;
-                document.getElementById('music-toggle').textContent = '🔊';
-            }
-
-            // Hide entry overlay
-            document.getElementById('entry-overlay').classList.add('hidden');
-
-            // Start loading screen timeout
-            setTimeout(() => {
-                const loadingScreen = document.getElementById('loading-screen');
-                const mainContent = document.getElementById('main-content');
-                loadingScreen.classList.add('hidden');
-                setTimeout(() => {
-                    mainContent.classList.add('visible');
-                    initTypewriter();
-                    initScrollReveal();
-                    initTimelineAnimation();
-                }, 400);
-            }, 2800);
-        }
-
-        // ═══════════════════════════════════════════════════
-        // FLOATING HEARTS
-        // ═══════════════════════════════════════════════════
-        function createFloatingHearts() {
-            const container = document.getElementById('floating-hearts');
-            const hearts = ['💖', '💕', '💗', '💝', '💘', '🩷', '🤍', '💜', '🩵', '✨', '⭐', '🌸', '🦋', '🎵', '🎶', '🎸'];
-            const count = window.innerWidth < 768 ? 14 : 24;
-
-            for (let i = 0; i < count; i++) {
-                const heart = document.createElement('div');
-                heart.className = 'floating-heart';
-                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.left = Math.random() * 100 + '%';
-                heart.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
-                heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
-                heart.style.animationDelay = (Math.random() * 10) + 's';
-                container.appendChild(heart);
-            }
-        }
-        createFloatingHearts();
-
-        // ═══════════════════════════════════════════════════
-        // FLOATING MUSIC NOTES (for guitarist theme)
-        // ═══════════════════════════════════════════════════
-        function createFloatingNotes() {
-            const notes = ['♪', '♫', '♬', '🎵', '🎶', '🎸'];
-            const count = window.innerWidth < 768 ? 6 : 10;
-            for (let i = 0; i < count; i++) {
-                const note = document.createElement('div');
-                note.className = 'floating-note';
-                note.textContent = notes[Math.floor(Math.random() * notes.length)];
-                note.style.left = Math.random() * 100 + '%';
-                note.style.bottom = '-30px';
-                note.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
-                note.style.animationDuration = (Math.random() * 12 + 10) + 's';
-                note.style.animationDelay = (Math.random() * 15) + 's';
-                document.body.appendChild(note);
-            }
-        }
-        createFloatingNotes();
-
-        // ═══════════════════════════════════════════════════
-        // CUTE PARTICLES
-        // ═══════════════════════════════════════════════════
-        function createParticles() {
-            const colors = ['#fcc2d7', '#d0bfff', '#a5d8ff', '#faa2c1', '#b197fc'];
-            const count = window.innerWidth < 768 ? 8 : 15;
-
-            for (let i = 0; i < count; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'cute-particle';
-                const size = Math.random() * 8 + 4;
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.bottom = '-20px';
-                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
-                particle.style.animationDelay = (Math.random() * 8) + 's';
-                document.body.appendChild(particle);
-            }
-        }
-        createParticles();
-
-        // ═══════════════════════════════════════════════════
-        // MOUSE TRAIL HEARTS
-        // ═══════════════════════════════════════════════════
-        let lastMouseHeartTime = 0;
-        document.addEventListener('mousemove', (e) => {
-            const now = Date.now();
-            if (now - lastMouseHeartTime < 80) return;
-            lastMouseHeartTime = now;
-
-            const hearts = ['💖', '💕', '💗', '✨', '🩷', '💜', '🎵', '🎸'];
-            const heart = document.createElement('div');
-            heart.className = 'mouse-heart';
-            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-            heart.style.left = e.clientX + 'px';
-            heart.style.top = e.clientY + 'px';
-            heart.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
-            document.body.appendChild(heart);
-
-            setTimeout(() => heart.remove(), 1200);
-        });
-
-        // ═══════════════════════════════════════════════════
-        // TYPEWRITER EFFECT
-        // ═══════════════════════════════════════════════════
-        const typewriterTexts = [
-            '> Deploying apology.exe... 💖',
-            '> "Tum Hi Ho... bas tum hi ho" 🎵',
-            '> while(notForgiven) { say("sorry"); playGuitar(); } 😢',
-            '> console.log("I miss my best friend") 💔',
-            '> git commit -m "fix: be a better friend" ✨',
-            '> "Barbaad ho gaya hoon tere bina" 🎸',
-            '> npm install unlimited-sorry-package 📦',
-            '> "Phir bhi tumko chaahunga, main phir bhi..." 💕',
-            '> sudo rm -rf /my/mistakes 🗑️',
-            '> "Agar tum saath ho, toh mujhe kya dar hai" 🌙',
-        ];
-
-        let typewriterIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typewriterEl = null;
-
-        function initTypewriter() {
-            typewriterEl = document.getElementById('typewriter');
-            typeNextChar();
-        }
-
-        function typeNextChar() {
-            if (!typewriterEl) return;
-            const current = typewriterTexts[typewriterIndex];
-
-            if (!isDeleting) {
-                typewriterEl.textContent = current.substring(0, charIndex + 1);
-                charIndex++;
-                if (charIndex === current.length) {
-                    setTimeout(() => { isDeleting = true; typeNextChar(); }, 2200);
-                    return;
-                }
-                setTimeout(typeNextChar, 60 + Math.random() * 40);
-            } else {
-                typewriterEl.textContent = current.substring(0, charIndex - 1);
-                charIndex--;
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    typewriterIndex = (typewriterIndex + 1) % typewriterTexts.length;
-                    setTimeout(typeNextChar, 500);
-                    return;
-                }
-                setTimeout(typeNextChar, 30);
-            }
-        }
-
-        // ═══════════════════════════════════════════════════
-        // SCROLL REVEAL
-        // ═══════════════════════════════════════════════════
-        function initScrollReveal() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        }
-
-        // ═══════════════════════════════════════════════════
-        // TIMELINE ANIMATION
-        // ═══════════════════════════════════════════════════
-        function initTimelineAnimation() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const items = entry.target.querySelectorAll('.timeline-item');
-                        items.forEach((item, i) => {
-                            setTimeout(() => item.classList.add('visible'), (i + 1) * 200);
-                        });
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.2 });
-
-            const timeline = document.querySelector('.timeline');
-            if (timeline) observer.observe(timeline);
-        }
-
-        // ═══════════════════════════════════════════════════
-        // CONFETTI
-        // ═══════════════════════════════════════════════════
-        function launchConfetti() {
-            const colors = ['#f06595', '#b197fc', '#74c0fc', '#faa2c1', '#d0bfff', '#a5d8ff', '#fcc2d7', '#69db7c', '#ffa94d', '#ff6b6b'];
-            const shapes = ['circle', 'rect'];
-            const count = 120;
-
-            for (let i = 0; i < count; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti-piece';
-                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
-                    const size = Math.random() * 10 + 6;
-                    confetti.style.width = size + 'px';
-                    confetti.style.height = shape === 'rect' ? size * 0.5 + 'px' : size + 'px';
-                    confetti.style.borderRadius = shape === 'circle' ? '50%' : '2px';
-                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.left = Math.random() * 100 + 'vw';
-                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                    confetti.style.animationDelay = (Math.random() * 0.3) + 's';
-                    document.body.appendChild(confetti);
-                    setTimeout(() => confetti.remove(), 4500);
-                }, i * 15);
-            }
-        }
-
-        // ═══════════════════════════════════════════════════
-        // ACCEPT BUTTON
-        // ═══════════════════════════════════════════════════
-        document.getElementById('btn-accept').addEventListener('click', () => {
-            launchConfetti();
-            setTimeout(() => {
-                document.getElementById('success-screen').classList.add('show');
-                // Keep launching some hearts on the success screen
-                setInterval(() => {
-                    const heart = document.createElement('div');
-                    heart.className = 'confetti-piece';
-                    heart.textContent = ['💖', '💕', '💗', '💝', '🎉', '✨'][Math.floor(Math.random() * 6)];
-                    heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
-                    heart.style.left = Math.random() * 100 + 'vw';
-                    heart.style.backgroundColor = 'transparent';
-                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
-                    document.body.appendChild(heart);
-                    setTimeout(() => heart.remove(), 6000);
-                }, 400);
-            }, 800);
-        });
-
-        // ═══════════════════════════════════════════════════
-        // REJECT BUTTON & MODAL
-        // ═══════════════════════════════════════════════════
-        let countdownInterval = null;
-
-        document.getElementById('btn-reject').addEventListener('click', () => {
-            const modal = document.getElementById('reject-modal');
-            modal.classList.add('show');
-
-            let countdown = 5;
-            document.getElementById('modal-countdown').textContent = countdown;
-            document.getElementById('countdown-text').textContent = countdown;
-
-            countdownInterval = setInterval(() => {
-                countdown--;
-                document.getElementById('modal-countdown').textContent = countdown;
-                document.getElementById('countdown-text').textContent = countdown;
-                if (countdown <= 0) {
-                    clearInterval(countdownInterval);
-                    modal.classList.remove('show');
-                    // Scroll smoothly back to hero
-                    document.getElementById('hero-section').scrollIntoView({ behavior: 'smooth' });
-                }
-            }, 1000);
-        });
-
-        // ═══════════════════════════════════════════════════
-        // BACKGROUND MUSIC (Channa Mereya - YouTube API)
-        // ═══════════════════════════════════════════════════
-        let ytPlayer;
-        let isPlayerReady = false;
-        let musicPlaying = false;
-
-        // Load the IFrame Player API code asynchronously.
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        window.onYouTubeIframeAPIReady = function() {
-            // Create off-screen container that mobile browsers won't throttle
-            const playerDiv = document.createElement('div');
-            playerDiv.id = 'yt-player-container';
-            playerDiv.style.position = 'absolute';
-            playerDiv.style.width = '10px';
-            playerDiv.style.height = '10px';
-            playerDiv.style.top = '0';
-            playerDiv.style.left = '0';
-            playerDiv.style.opacity = '0';
-            playerDiv.style.pointerEvents = 'none';
-            playerDiv.style.zIndex = '-1';
-            document.body.appendChild(playerDiv);
-
-            ytPlayer = new YT.Player('yt-player-container', {
-                height: '10',
-                width: '10',
-                videoId: 'bzSTpdcs-EI', // Channa Mereya
-                playerVars: {
-                    'autoplay': 0,
-                    'controls': 0,
-                    'rel': 0,
-                    'loop': 1,
-                    'playlist': 'bzSTpdcs-EI',
-                    'playsinline': 1
-                },
-                events: {
-                    'onReady': function(event) {
-                        isPlayerReady = true;
-                    }
-                }
-            });
-        };
-
-        const musicToggleBtn = document.getElementById('music-toggle');
-        
-        // Use standard click for mobile compatibility
-        musicToggleBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            if (!isPlayerReady) {
-                // Flash animation to show it's loading
-                musicToggleBtn.style.animation = "shake 0.5s ease";
-                setTimeout(() => musicToggleBtn.style.animation = "", 500);
-                return;
-            }
-            
-            if (!musicPlaying) {
-                ytPlayer.playVideo();
-                musicPlaying = true;
-                musicToggleBtn.textContent = '🔊';
-            } else {
-                ytPlayer.pauseVideo();
-                musicPlaying = false;
-                musicToggleBtn.textContent = '🔇';
-            }
-        });
-
-        // ═══════════════════════════════════════════════════
-        // SPARKLES ON HERO TITLE (decorative)
-        // ═══════════════════════════════════════════════════
-        function addSparkles() {
-            const hero = document.querySelector('.hero h1');
-            if (!hero) return;
-            for (let i = 0; i < 4; i++) {
-                const sparkle = document.createElement('span');
-                sparkle.className = 'sparkle';
-                sparkle.style.top = (Math.random() * 100) + '%';
-                sparkle.style.left = (Math.random() * 100) + '%';
-                sparkle.style.animationDelay = (Math.random() * 2) + 's';
-                sparkle.style.background = ['#f06595', '#b197fc', '#74c0fc', '#ffa94d'][i];
-                hero.style.position = 'relative';
-                hero.appendChild(sparkle);
-            }
-        }
-        addSparkles();
-
-        // ═══════════════════════════════════════════════════
-        // LYRICS CAROUSEL
-        // ═══════════════════════════════════════════════════
-        function initLyricsCarousel() {
-            const slides = document.querySelectorAll('.lyric-slide');
-            const dotsContainer = document.getElementById('lyrics-dots');
-            if (!slides.length || !dotsContainer) return;
-
-            // Create dots
-            slides.forEach((_, i) => {
-                const dot = document.createElement('button');
-                dot.className = 'lyrics-dot' + (i === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', 'Go to lyric ' + (i + 1));
-                dot.addEventListener('click', () => goToSlide(i));
-                dotsContainer.appendChild(dot);
-            });
-
-            let currentSlide = 0;
-            let autoPlayInterval = setInterval(nextSlide, 5000);
-
-            function goToSlide(index) {
-                slides[currentSlide].classList.remove('active');
-                dotsContainer.children[currentSlide].classList.remove('active');
-                currentSlide = index;
-                slides[currentSlide].classList.add('active');
-                dotsContainer.children[currentSlide].classList.add('active');
-                // Reset autoplay
-                clearInterval(autoPlayInterval);
-                autoPlayInterval = setInterval(nextSlide, 5000);
-            }
-
-            function nextSlide() {
-                goToSlide((currentSlide + 1) % slides.length);
-            }
-        }
-        initLyricsCarousel();
-
-        // ═══════════════════════════════════════════════════
-        // EASTER EGG: Konami Code
-        // ═══════════════════════════════════════════════════
-        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-        let konamiIndex = 0;
-        document.addEventListener('keydown', (e) => {
-            if (e.key === konamiCode[konamiIndex]) {
-                konamiIndex++;
-                if (konamiIndex === konamiCode.length) {
-                    konamiIndex = 0;
-                    launchConfetti();
-                    launchConfetti();
-                    alert('🎮 Cheat Code Activated!\n\n+99 Friendship Points\n+∞ Sorry\n+💖 Love\n+🎸 Guitar Solo\n\nNow please accept the apology! 🥺');
-                }
-            } else {
-                konamiIndex = 0;
-            }
-        });
-    </script>
 </body>
 </html>
